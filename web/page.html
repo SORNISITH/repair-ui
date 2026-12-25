@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{.Config.Lang}}" data-theme="{{.Config.Theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Config.Title}}</title>
+<link rel="stylesheet" href="{{.Base}}/web/repair.css">
+<style>:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
+</head>
+<body class="{{.Mode}}">
+{{if eq .Mode "customer"}}
+<main>
+<p id="error" class="error" role="alert"></p>
+<form id="find" class="big tag">
+  <p class="shop">{{.Config.Title}}</p>
+  <h1 data-t>Where is my repair?</h1>
+  <label><span data-t>Code on your ticket</span><input id="f_code" required maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="K7QF-29XM"></label>
+  <label><span data-t>Phone</span><input id="f_phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+  <button class="main" data-t>Show my repair</button>
+</form>
+<article id="ticket" hidden>
+  <div class="big tag">
+    <p class="shop">{{.Config.Title}}</p>
+    <p id="code"></p>
+    <h1 id="now"></h1>
+    <p id="product"></p>
+    <ol id="steps"></ol>
+  </div>
+  <div class="side">
+    <p id="message" hidden></p>
+    <section id="ask" hidden>
+      <h2><span data-t>The repair costs</span> <b id="price"></b></h2>
+      <p data-t>We start when you say yes.</p>
+      <p class="row"><button id="yes" class="main" data-t>Yes, repair it</button><button id="no" data-t>No</button></p>
+    </section>
+    <p class="row" id="links"></p>
+    <dl id="facts"></dl>
+    <button type="button" id="other" data-t>Look at another repair</button>
+  </div>
+</article>
+<form id="warranty">
+  <h2 data-t>Do I still have warranty?</h2>
+  <label><span data-t>Serial number</span><input id="serial" required maxlength="100" autocomplete="off"></label>
+  <button class="main plain" data-t>Check</button>
+  <p id="covered" role="status"></p>
+</form>
+</main>
+{{else}}
+<main>
+<header><h1>{{.Config.Title}}</h1>
+  <form id="find" role="search"><input id="q" required aria-label="Code" placeholder="K7QF-29XM"><button class="main plain" data-t>Open</button></form>
+  <button type="button" id="add" class="main" data-t>New repair</button></header>
+<p id="error" class="error" role="alert"></p>
+<div id="rail"></div>
+<p id="nothing" hidden data-t>No open repairs. Press "New repair" when a customer brings something.</p>
+<details id="units"><summary data-t>Serial numbers and warranty</summary>
+  <form id="u_new" class="line"><label><span data-t>Serial number</span><input id="u_serial" required maxlength="100"></label><label><span data-t>Product</span><input id="u_product" required maxlength="200"></label><label><span data-t>Sold on</span><input id="u_sold" type="date" required></label><label><span data-t>Warranty until</span><input id="u_until" type="date"></label><button class="main plain" data-t>Save</button></form>
+  <form id="u_find" class="line" role="search"><input id="u_q" type="search" aria-label="Search"><button class="main plain" data-t>Search</button></form>
+  <div class="scroll"><table><thead><tr><th data-t>Serial number</th><th data-t>Product</th><th data-t>Sold on</th><th data-t>Warranty until</th></tr></thead><tbody id="u_rows"></tbody></table></div>
+  <button type="button" id="u_more" hidden data-t>Next page</button>
+</details>
+</main>
+<dialog id="box" aria-labelledby="k_code">
+  <div class="big tag"><button type="button" class="close" data-t>Close</button><p class="shop">{{.Config.Title}}</p><p id="k_code"></p><h1 id="k_product"></h1></div>
+  <p class="error" role="alert"></p>
+  <dl id="k_facts"></dl>
+  <form id="save">
+    <label><span data-t>Step</span><select id="k_status"></select></label>
+    <div class="two"><label><span data-t>Price</span><input id="k_price" type="number" min="0" step="any"></label><label><span data-t>Paid</span><input id="k_paid" type="number" min="0" step="any"></label></div>
+    <label><span data-t>Message for the customer</span><textarea id="k_message" rows="2" maxlength="1000"></textarea></label>
+    <label><span data-t>Note only for the shop</span><textarea id="k_note" rows="3" maxlength="5000"></textarea></label>
+    <p class="row"><button type="button" id="next" class="main solid"></button><button class="main plain" data-t>Save</button><button type="button" id="paper" data-t>Print the ticket</button></p>
+  </form>
+</dialog>
+<dialog id="new" aria-labelledby="n_title">
+  <form>
+    <button type="button" class="close" data-t>Close</button>
+    <h1 id="n_title" data-t>New repair</h1>
+    <p class="error" role="alert"></p>
+    <label><span data-t>Serial number, if there is one</span><input id="n_serial" maxlength="100" autocomplete="off"></label><p id="n_known" role="status"></p>
+    <label><span data-t>Product</span><input id="n_product" required maxlength="200"></label>
+    <div class="two"><label><span data-t>Name</span><input id="n_name" required maxlength="100"></label><label><span data-t>Phone</span><input id="n_phone" type="tel" required maxlength="30"></label></div>
+    <label><span data-t>What is wrong?</span><textarea id="n_problem" required rows="3" maxlength="2000"></textarea></label>
+    <label><span data-t>Price, empty if you do not know it yet</span><input id="n_price" type="number" min="0" step="any"></label>
+    <button class="main" data-t>Save the repair</button>
+  </form>
+</dialog>
+{{end}}
+<script type="application/json" id="settings">{{.Settings}}</script>
+<script type="module" src="{{.Base}}/web/repair.js"></script>
+</body>
+</html>
