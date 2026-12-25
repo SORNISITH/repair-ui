@@ -14,7 +14,7 @@ func TestPages(t *testing.T) {
 	if err := New(Config{Title: "<b>Sok", Texts: map[string]string{"Search": "</script>"}}).Mount(r.Group("/x"), "/api/repairs", []string{"received"}); err != nil {
 		t.Fatal(err)
 	}
-	for path, want := range map[string]string{"/x/repair": `id="warranty"`, "/x/repair/admin": `id="rail"`, "/x/repair/web/repair.js": "fetch(", "/x/repair/web/repair.css": ":root"} {
+	for path, want := range map[string]string{"/x/repair": `id="warranty"`, "/x/repair/admin": `id="tabs"`, "/x/repair/web/repair.js": "fetch(", "/x/repair/web/repair.css": ":root"} {
 		w := httptest.NewRecorder()
 		r.ServeHTTP(w, httptest.NewRequest("GET", path, nil))
 		if body := w.Body.String(); w.Code != 200 || !strings.Contains(body, want) || strings.Contains(body, "<b>Sok") || strings.Contains(body, `"</script>`) {

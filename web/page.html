@@ -8,81 +8,97 @@
 <style>:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
 </head>
 <body class="{{.Mode}}">
-{{if eq .Mode "customer"}}
-<main>
+<aside class="sidebar">
+  <div class="brand"><a href="{{.Base}}{{if eq .Mode "admin"}}/admin{{end}}">{{.Config.Title}}</a><button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button></div>
+  <nav class="nav" id="nav">{{if eq .Mode "customer"}}<a class="active" aria-current="page" href="#top" data-t>My repair</a><a href="#warranty" data-t>Warranty</a>{{else}}<a class="active" aria-current="page" href="#top" data-t>Repairs</a><a href="#units" data-t>Serial numbers</a><a href="{{.Base}}" data-t>Page for customers</a>{{end}}</nav>
+</aside>
+<div class="page" id="top">
 <p id="error" class="error" role="alert"></p>
-<form id="find" class="big tag">
-  <p class="shop">{{.Config.Title}}</p>
-  <h1 data-t>Where is my repair?</h1>
-  <label><span data-t>Code on your ticket</span><input id="f_code" required maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="K7QF-29XM"></label>
-  <label><span data-t>Phone</span><input id="f_phone" type="tel" required maxlength="30" autocomplete="tel"></label>
-  <button class="main" data-t>Show my repair</button>
-</form>
+{{if eq .Mode "customer"}}
+<main hidden>
 <article id="ticket" hidden>
-  <div class="big tag">
-    <p class="shop">{{.Config.Title}}</p>
-    <p id="code"></p>
-    <h1 id="now"></h1>
-    <p id="product"></p>
-    <ol id="steps"></ol>
-  </div>
-  <div class="side">
-    <p id="message" hidden></p>
-    <section id="ask" hidden>
-      <h2><span data-t>The repair costs</span> <b id="price"></b></h2>
-      <p data-t>We start when you say yes.</p>
-      <p class="row"><button id="yes" class="main" data-t>Yes, repair it</button><button id="no" data-t>No</button></p>
-    </section>
-    <p class="row" id="links"></p>
-    <dl id="facts"></dl>
-    <button type="button" id="other" data-t>Look at another repair</button>
+  <div class="toolbar"><h1><span data-t>Repair</span> <span id="code"></span></h1><button type="button" id="other" data-t>Look at another repair</button></div>
+  <div class="cards" id="cards"></div>
+  <p id="message" class="warnbox" hidden></p>
+  <div class="grid2">
+    <div>
+      <section class="panel" id="ask" hidden>
+        <h2 class="ph" data-t>We need your answer</h2>
+        <div class="pad"><p data-t>The repair costs</p><b id="price"></b><p data-t>We start when you say yes.</p>
+        <p class="row"><button type="button" id="yes" class="go" data-t>Yes, repair it</button><button type="button" id="no" class="stop" data-t>No</button></p></div>
+      </section>
+      <section class="panel"><h2 class="ph" data-t>Details</h2><dl id="facts"></dl></section>
+      <p class="row" id="links"></p>
+    </div>
+    <section class="panel"><h2 class="ph" data-t>Progress</h2><table id="progress"><tbody id="steps"></tbody></table></section>
   </div>
 </article>
-<form id="warranty">
-  <h2 data-t>Do I still have warranty?</h2>
-  <label><span data-t>Serial number</span><input id="serial" required maxlength="100" autocomplete="off"></label>
-  <button class="main plain" data-t>Check</button>
-  <p id="covered" role="status"></p>
-</form>
+<div class="grid2">
+  <form class="panel" id="find">
+    <h1 class="ph" data-t>Where is my repair?</h1>
+    <div class="pad form">
+      <label><span data-t>Code on your ticket</span><input id="f_code" required maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="K7QF-29XM"></label>
+      <label><span data-t>Phone</span><input id="f_phone" type="tel" required maxlength="30" autocomplete="tel"></label>
+      <p><button class="main primary" data-t>Show my repair</button></p>
+    </div>
+  </form>
+  <form class="panel" id="warranty">
+    <h2 class="ph" data-t>Do I still have warranty?</h2>
+    <div class="pad">
+      <div class="form"><label><span data-t>Serial number</span><input id="serial" required maxlength="100" autocomplete="off"></label><p><button class="main" data-t>Check</button></p></div>
+      <p id="covered" role="status"></p>
+    </div>
+  </form>
+</div>
 </main>
 {{else}}
-<main>
-<header><h1>{{.Config.Title}}</h1>
-  <form id="find" role="search"><input id="q" required aria-label="Code" placeholder="K7QF-29XM"><button class="main plain" data-t>Open</button></form>
-  <button type="button" id="add" class="main" data-t>New repair</button></header>
-<p id="error" class="error" role="alert"></p>
-<div id="rail"></div>
-<p id="nothing" hidden data-t>No open repairs. Press "New repair" when a customer brings something.</p>
-<details id="units"><summary data-t>Serial numbers and warranty</summary>
-  <form id="u_new" class="line"><label><span data-t>Serial number</span><input id="u_serial" required maxlength="100"></label><label><span data-t>Product</span><input id="u_product" required maxlength="200"></label><label><span data-t>Sold on</span><input id="u_sold" type="date" required></label><label><span data-t>Warranty until</span><input id="u_until" type="date"></label><button class="main plain" data-t>Save</button></form>
-  <form id="u_find" class="line" role="search"><input id="u_q" type="search" aria-label="Search"><button class="main plain" data-t>Search</button></form>
-  <div class="scroll"><table><thead><tr><th data-t>Serial number</th><th data-t>Product</th><th data-t>Sold on</th><th data-t>Warranty until</th></tr></thead><tbody id="u_rows"></tbody></table></div>
-  <button type="button" id="u_more" hidden data-t>Next page</button>
-</details>
+<main hidden>
+<div class="toolbar"><h1 data-t>Repairs</h1>
+  <div class="row"><form id="find" role="search"><input id="q" required aria-label="Code" placeholder="K7QF-29XM"><button class="main" data-t>Open</button></form>
+  <button type="button" id="add" class="primary" data-t>New repair</button></div></div>
+<div class="cards" id="cards"></div>
+<section class="panel">
+  <h2 class="ph" data-t>Open repairs</h2>
+  <div class="stabs" id="tabs"></div>
+  <div class="pb"><table><thead><tr><th data-t>Code</th><th data-t>Product</th><th class="ph-hide" data-t>Customer</th><th data-t>Step</th><th class="num ph-hide" data-t>Price</th><th class="num ph-hide" data-t>To pay</th><th class="num ph-hide" data-t>Came in</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p id="nothing" class="empty" hidden></p>
+</section>
+<section class="panel" id="units">
+  <h2 class="ph" data-t>Serial numbers and warranty</h2>
+  <form id="u_new" class="pad line"><label><span data-t>Serial number</span><input id="u_serial" required maxlength="100"></label><label><span data-t>Product</span><input id="u_product" required maxlength="200"></label><label><span data-t>Sold on</span><input id="u_sold" type="date" required></label><label><span data-t>Warranty until</span><input id="u_until" type="date"></label><button class="main" data-t>Save</button></form>
+  <div class="ph"><span data-t>Saved numbers</span><form id="u_find" class="row" role="search"><input id="u_q" type="search" aria-label="Search"><button class="main" data-t>Search</button></form></div>
+  <div class="pb"><table><thead><tr><th data-t>Serial number</th><th data-t>Product</th><th class="ph-hide" data-t>Sold on</th><th data-t>Warranty until</th></tr></thead><tbody id="u_rows"></tbody></table></div>
+  <p id="u_none" class="empty" hidden data-t>No serial numbers here.</p>
+  <p class="pad" id="u_next" hidden><button type="button" id="u_more" data-t>Next page</button></p>
+</section>
 </main>
+{{end}}
+</div>
+{{if eq .Mode "admin"}}
 <dialog id="box" aria-labelledby="k_code">
-  <div class="big tag"><button type="button" class="close" data-t>Close</button><p class="shop">{{.Config.Title}}</p><p id="k_code"></p><h1 id="k_product"></h1></div>
+  <div class="ph"><h1 id="k_code"></h1><button type="button" id="close" class="close" data-t>Close</button></div>
   <p class="error" role="alert"></p>
   <dl id="k_facts"></dl>
-  <form id="save">
+  <form id="save" class="pad form">
     <label><span data-t>Step</span><select id="k_status"></select></label>
     <div class="two"><label><span data-t>Price</span><input id="k_price" type="number" min="0" step="any"></label><label><span data-t>Paid</span><input id="k_paid" type="number" min="0" step="any"></label></div>
     <label><span data-t>Message for the customer</span><textarea id="k_message" rows="2" maxlength="1000"></textarea></label>
     <label><span data-t>Note only for the shop</span><textarea id="k_note" rows="3" maxlength="5000"></textarea></label>
-    <p class="row"><button type="button" id="next" class="main solid"></button><button class="main plain" data-t>Save</button><button type="button" id="paper" data-t>Print the ticket</button></p>
+    <p class="row"><button type="button" id="next" class="go"></button><button class="main primary" data-t>Save</button><button type="button" id="paper" data-t>Print the ticket</button></p>
   </form>
 </dialog>
 <dialog id="new" aria-labelledby="n_title">
   <form>
-    <button type="button" class="close" data-t>Close</button>
-    <h1 id="n_title" data-t>New repair</h1>
+    <div class="ph"><h1 id="n_title" data-t>New repair</h1><button type="button" class="close" data-t>Close</button></div>
     <p class="error" role="alert"></p>
+    <div class="pad form">
     <label><span data-t>Serial number, if there is one</span><input id="n_serial" maxlength="100" autocomplete="off"></label><p id="n_known" role="status"></p>
     <label><span data-t>Product</span><input id="n_product" required maxlength="200"></label>
     <div class="two"><label><span data-t>Name</span><input id="n_name" required maxlength="100"></label><label><span data-t>Phone</span><input id="n_phone" type="tel" required maxlength="30"></label></div>
     <label><span data-t>What is wrong?</span><textarea id="n_problem" required rows="3" maxlength="2000"></textarea></label>
     <label><span data-t>Price, empty if you do not know it yet</span><input id="n_price" type="number" min="0" step="any"></label>
-    <button class="main" data-t>Save the repair</button>
+    <p><button class="main primary" data-t>Save the repair</button></p>
+    </div>
   </form>
 </dialog>
 {{end}}

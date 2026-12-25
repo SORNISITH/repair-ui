@@ -1,6 +1,6 @@
 # repair-ui: Pages for repair-api
 
-Two pages for `repair-api`, made like the yellow tag that hangs on a repair. The customer follows the repair, says yes or no to the price and checks the warranty. The shop sees all open repairs by step.
+Two pages for `repair-api`, made like a dense control panel. The customer follows the repair, says yes or no to the price and checks the warranty. The shop sees key numbers and all open repairs in one table, by step.
 
 ![Repair of a customer](screenshot.png)
 
@@ -28,7 +28,7 @@ repairapi.Config{UI: repairui.New(repairui.Config{Prefix: "/repair", Title: "Sok
 
 ```go
 repairui.Config{
-	CSS: ":root{--tag:#9fe0ff;--mat:#e6e2f0}",
+	CSS: ":root{--primary:#7a1f3d;--nav:#3a0f1e}",
 	Texts: map[string]string{"Phone": "ទូរស័ព្ទ"}, // all texts: web/page.html, web/repair.js
 }
 ```
@@ -43,10 +43,10 @@ repairui.Config{
 | Method | Path | Returns |
 | --- | --- | --- |
 | `GET` | `/repair` | page of the customer, with code and phone |
-| `GET` | `/repair/admin` | repairs by step, new repair, serial numbers; needs `repairapi.Config{Admin}` |
+| `GET` | `/repair/admin?step=ready` | repairs by step, new repair, serial numbers; needs `repairapi.Config{Admin}` |
 | `GET` | `/repair/web/repair.css` `/repair/web/repair.js` | style and script |
 
 ## Limits
 
 - The shop page shows 500 open repairs at most.
-- White tags have warranty, yellow tags do not.
+- Colors: `--primary` `--on` buttons and links, `--nav` name block, `--bg` `--panel` `--head` areas. Before v0.2.0: `--tag` `--mat`.
