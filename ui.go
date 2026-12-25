@@ -3,7 +3,7 @@
 //	repairapi.Config{UI: repairui.New(repairui.Config{Prefix: "/repair"})}
 //
 // Routes: GET /repair  GET /repair/admin
-// Custom: Config{Title: "Sok Repair", CSS: ":root{--nav:#3a0f1e}", Texts: map[string]string{"Phone": "ទូរស័ព្ទ"}}
+// Custom: Config{Title: "Sok Repair", CSS: ":root{--primary:#7a1f3d}", Texts: map[string]string{"Phone": "ទូរស័ព្ទ"}}
 package repairui
 
 import (

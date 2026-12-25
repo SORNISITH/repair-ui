@@ -8,11 +8,8 @@
 <style>:root{--scale:{{.Config.Scale}}}{{.CSS}}</style>
 </head>
 <body class="{{.Mode}}">
-<aside class="sidebar">
-  <div class="brand"><a href="{{.Base}}{{if eq .Mode "admin"}}/admin{{end}}">{{.Config.Title}}</a><button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">&#9776;</button></div>
-  <nav class="nav" id="nav">{{if eq .Mode "customer"}}<a class="active" aria-current="page" href="#top" data-t>My repair</a><a href="#warranty" data-t>Warranty</a>{{else}}<a class="active" aria-current="page" href="#top" data-t>Repairs</a><a href="#units" data-t>Serial numbers</a><a href="{{.Base}}" data-t>Page for customers</a>{{end}}</nav>
-</aside>
-<div class="page" id="top">
+<div class="page">
+<header class="top"><a href="{{.Base}}{{if eq .Mode "admin"}}/admin{{end}}">{{.Config.Title}}</a>{{if eq .Mode "admin"}}<nav><a href="#units" data-t>Serial numbers</a><a href="{{.Base}}" data-t>Page for customers</a></nav>{{end}}</header>
 <p id="error" class="error" role="alert"></p>
 {{if eq .Mode "customer"}}
 <main hidden>

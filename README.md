@@ -28,7 +28,7 @@ repairapi.Config{UI: repairui.New(repairui.Config{Prefix: "/repair", Title: "Sok
 
 ```go
 repairui.Config{
-	CSS: ":root{--primary:#7a1f3d;--nav:#3a0f1e}",
+	CSS: ":root{--primary:#7a1f3d}",
 	Texts: map[string]string{"Phone": "ទូរស័ព្ទ"}, // all texts: web/page.html, web/repair.js
 }
 ```
@@ -49,4 +49,4 @@ repairui.Config{
 ## Limits
 
 - The shop page shows 500 open repairs at most.
-- Colors: `--primary` `--on` buttons and links, `--nav` name block, `--bg` `--panel` `--head` areas. Before v0.2.0: `--tag` `--mat`.
+- Colors: `--primary` `--on` buttons and links, `--bg` `--panel` `--head` areas. `.top{display:none}` hides the title line. Before v0.2.0: `--tag` `--mat`.

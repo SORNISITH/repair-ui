@@ -45,10 +45,6 @@ const short = { ...names, checking: "Checking", waiting_answer: "Waiting for the
 const step = (s, list = names) => t(list[s] || s.replace(/_/g, " "))
 const fill = (dl, rows) => dl.replaceChildren(...rows.filter((r) => r[1]).flatMap(([name, value]) => [make("dt", t(name)), make("dd", value)]))
 
-// The menu of small screens closes after a click on a link.
-const menu = document.querySelector(".menu"), openMenu = (open) => { $("nav").classList.toggle("open", open); menu.setAttribute("aria-expanded", $("nav").classList.contains("open")) }
-menu.onclick = () => openMenu()
-$("nav").onclick = (event) => { if (event.target.tagName == "A") openMenu(false) }
 $("error").onclick = () => say("")
 // reveal: the page comes when its data is here, so nothing jumps.
 const reveal = () => { document.querySelector("main").hidden = false }
