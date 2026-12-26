@@ -9,11 +9,11 @@
 </head>
 <body class="{{.Mode}}">
 <div class="page">
-<header class="top"><a href="{{.Base}}{{if eq .Mode "admin"}}/admin{{end}}">{{.Config.Title}}</a>{{if eq .Mode "admin"}}<nav><a href="#units" data-t>Serial numbers</a><a href="{{.Base}}" data-t>Page for customers</a></nav>{{end}}</header>
+<header part="navigation" class="top"><a part="nav-logo" href="{{.Base}}{{if eq .Mode "admin"}}/admin{{end}}">{{.Config.Title}}</a>{{if eq .Mode "admin"}}<nav part="nav-links"><a href="#units" data-t>Serial numbers</a><a href="{{.Base}}" data-t>Page for customers</a></nav>{{end}}</header>
 <p id="error" class="error" role="alert"></p>
 {{if eq .Mode "customer"}}
 <main hidden>
-<article id="ticket" hidden>
+<article part="ticket" id="ticket" hidden>
   <div class="toolbar"><h1><span data-t>Repair</span> <span id="code"></span></h1><button type="button" id="other" data-t>Look at another repair</button></div>
   <div class="cards" id="cards"></div>
   <p id="message" class="warnbox" hidden></p>
@@ -30,7 +30,7 @@
     <section class="panel"><h2 class="ph" data-t>Progress</h2><table id="progress"><tbody id="steps"></tbody></table></section>
   </div>
 </article>
-<div class="grid2">
+<div part="find-repair" class="grid2">
   <form class="panel" id="find">
     <h1 class="ph" data-t>Where is my repair?</h1>
     <div class="pad form">
@@ -50,17 +50,17 @@
 </main>
 {{else}}
 <main hidden>
-<div class="toolbar"><h1 data-t>Repairs</h1>
+<div part="title" class="toolbar"><h1 data-t>Repairs</h1>
   <div class="row"><form id="find" role="search"><input id="q" required aria-label="Code" placeholder="K7QF-29XM"><button class="main" data-t>Open</button></form>
   <button type="button" id="add" class="primary" data-t>New repair</button></div></div>
-<div class="cards" id="cards"></div>
-<section class="panel">
+<div part="numbers" class="cards" id="cards"></div>
+<section part="repair-list" class="panel">
   <h2 class="ph" data-t>Open repairs</h2>
   <div class="stabs" id="tabs"></div>
   <div class="pb"><table><thead><tr><th data-t>Code</th><th data-t>Product</th><th class="ph-hide" data-t>Customer</th><th data-t>Step</th><th class="num ph-hide" data-t>Price</th><th class="num ph-hide" data-t>To pay</th><th class="num ph-hide" data-t>Came in</th></tr></thead><tbody id="rows"></tbody></table></div>
   <p id="nothing" class="empty" hidden></p>
 </section>
-<section class="panel" id="units">
+<section part="serial-numbers" class="panel" id="units">
   <h2 class="ph" data-t>Serial numbers and warranty</h2>
   <form id="u_new" class="pad line"><label><span data-t>Serial number</span><input id="u_serial" required maxlength="100"></label><label><span data-t>Product</span><input id="u_product" required maxlength="200"></label><label><span data-t>Sold on</span><input id="u_sold" type="date" required></label><label><span data-t>Warranty until</span><input id="u_until" type="date"></label><button class="main" data-t>Save</button></form>
   <div class="ph"><span data-t>Saved numbers</span><form id="u_find" class="row" role="search"><input id="u_q" type="search" aria-label="Search"><button class="main" data-t>Search</button></form></div>
