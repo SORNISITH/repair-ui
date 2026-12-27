@@ -58,4 +58,4 @@ repairui.Config{CSS: themeui.Dracula.CSS()}   // only this one
 ## Limits
 
 - The shop page shows 500 open repairs at most.
-- Colors: `--primary` `--on` buttons and links, `--bg` `--panel` `--head` areas. `.top{display:none}` hides the title line. Before v0.2.0: `--tag` `--mat`.
+- Colors: `--primary` `--on` buttons and links, `--bg` `--panel` `--head` areas. `.top{display:none}` hides the title line.
