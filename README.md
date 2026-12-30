@@ -1,5 +1,7 @@
 # repair-ui: Pages for repair-api
 
+**[Example](https://sornisith.github.io/example/repair-ui)**
+
 Two pages for `repair-api`, made like a dense control panel. The customer follows the repair, says yes or no to the price and checks the warranty. The shop sees key numbers and all open repairs in one table, by step.
 
 ![Repair of a customer](screenshot.png)
